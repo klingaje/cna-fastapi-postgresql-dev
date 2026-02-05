@@ -10,7 +10,7 @@ def get_conn():
     autocommit=True, 
     row_factory=dict_row)
 
-def migration()
+def migration():
 with get_conn() as conn, conn.cursor() as cur:
     cur.execute("""
         -- DROP TABLE IS EXISTS messages;
