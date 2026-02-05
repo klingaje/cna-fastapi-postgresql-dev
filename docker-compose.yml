@@ -1,9 +1,22 @@
 version: '3.8'
 
 services:
+  #Lägg till
+  postgres:
+    image: postgres
+    container_name: postgresql-fastapi
+    environment:
+        POSTGRES_DB: devdb
+        POSTGRES_USER: devuser
+        POSTGRES_PASSWORD: devpassword
+    ports:
+      - "5432:5432"     
+    
   fastapi-app:
     build:
       context: .
+    depends_on:
+      - postgres
     volumes:
       # Mount the local app directory to the /code/app directory in the container    
       - ./app:/code/app
